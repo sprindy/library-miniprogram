@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- User Card -->
+  <view class="user-card">
+    <view wx:if="{{userInfo}}" class="user-info">
+      <image class="avatar" src="{{userInfo.avatarUrl}}"/>
+      <view class="user-meta">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <text class="user-id">ID: 88888888</text>
+      </view>
+      
+      <view class="edit-btn" bindtap="onEditProfile">
+        <text>Edit</text>
+      </view>
+    </view>
+    
+    <view wx:else class="user-info">
+      <view class="avatar-placeholder">👤</view>
+      
+      <view class="user-meta">
+        <text class="nickname">Guest User</text>
+        <text class="user-id">Please log in</text>
+      </view>
+      
+      <button class="login-btn" bindtap="onGetUserInfo">Log In</button>
+    </view>
+  </view>
+
+  <!-- Stats -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.totalBorrowed}}</text>
+      <text class="stat-label">Total Borrowed</text>
+    </view>
+    
+    <view class="stat-item">
+      <text class="stat-value">{{stats.currentBorrowed}}</text>
+      <text class="stat-label">Current</text>
+    </view>
+    
+    <view class="stat-item">
+      <text class="stat-value {{stats.overdue > 0 ? 'overdue' : ''}}">{{stats.overdue}}</text>
+      <text class="stat-label">Overdue</text>
+    </view>
+  </view>
+
+  <!-- Settings Menu -->
+  <view class="menu-card">
+    <view 
+      wx:for="{{settings}}"
+      wx:key="index"
+      class="menu-item"
+      bindtap="onSettingTap"
+      data-index="{{index}}"
+    >
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-label">{{item.label}}</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- App Info -->
+  <view class="app-info">
+    <text>Library Mini Program v1.0.0</text>
+    <text>© 2024 Library System</text>
+  </view>
+</view>

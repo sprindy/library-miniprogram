@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- Search Bar -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <image class="search-icon" src="/images/search.png"/>
+    <text class="search-placeholder">Search books, authors...</text>
+  </view>
+
+  <!-- Banner -->
+  <swiper class="banner" indicator-dots autoplay circular interval="3000">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-index="{{index}}">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-image"/>
+      <view class="banner-title">{{item.title}}</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- Section Title -->
+  <view class="section-header">
+    <text class="section-title">Featured Books</text>
+    <text class="section-more" bindtap="onSearchTap">View All ></text>
+  </view>
+
+  <!-- Loading State -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>Loading books...</text>
+  </view>
+
+  <!-- Book List -->
+  <view wx:elif="{{books.length > 0}}" class="book-list">
+    <view 
+      wx:for="{{books}}" 
+      wx:key="id" 
+      class="book-card"
+      bindtap="onBookTap"
+      data-id="{{item.id}}"
+    >
+      <image class="book-cover" src="{{item.cover}}" mode="aspectFill" lazy-load/>
+      <view class="book-info">
+        <text class="book-title">{{item.title}}</text>
+        <text class="book-author">{{item.author}}</text>
+        <view class="book-meta">
+          <text class="book-status {{item.available ? 'available' : 'borrowed'}}">
+            {{item.available ? 'Available' : 'Borrowed'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:else class="empty-state">
+    <image class="empty-icon" src="/images/empty.png"/>
+    <text class="empty-text">No books found</text>
+  </view>
+</view>

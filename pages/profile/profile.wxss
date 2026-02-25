@@ -1,0 +1,156 @@
+/* pages/profile/profile.wxss */
+.container {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding: 20rpx;
+}
+
+.user-card {
+  background: #1890ff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255,255,255,0.3);
+  margin-right: 24rpx;
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  margin-right: 24rpx;
+}
+
+.user-meta {
+  flex: 1;
+}
+
+.nickname {
+  display: block;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.user-id {
+  display: block;
+  color: rgba(255,255,255,0.8);
+  font-size: 26rpx;
+}
+
+.edit-btn {
+  padding: 12rpx 24rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8rpx;
+}
+
+.edit-btn text {
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.login-btn {
+  padding: 16rpx 32rpx;
+  background: #fff;
+  color: #1890ff;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+  border: none;
+}
+
+.stats-card {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.stat-value.overdue {
+  color: #f5222d;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.menu-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-label {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: #ccc;
+}
+
+.app-info {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.app-info text {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}

@@ -1,0 +1,59 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">Loading...</view>
+  
+  <block wx:else>
+    <!-- Book Cover -->
+    <view class="cover-section">
+      <image class="book-cover" src="{{book.cover}}" mode="aspectFit"/>
+    </view>
+
+    <!-- Book Info -->
+    <view class="info-section">
+      <text class="book-title">{{book.title}}</text>
+      <text class="book-author">{{book.author}}</text>
+      
+      <view class="book-meta">
+        <view class="meta-item">
+          <text class="meta-label">Category:</text>
+          <text class="meta-value">{{book.category}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">ISBN:</text>
+          <text class="meta-value">{{book.isbn}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">Publisher:</text>
+          <text class="meta-value">{{book.publisher}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">Pages:</text>
+          <text class="meta-value">{{book.pages}}</text>
+        </view>
+      </view>
+
+      <view class="availability">
+        <text class="availability-text {{book.available ? 'available' : 'borrowed'}}">
+          {{book.available ? 'Available' : 'Not Available'}}
+        </text>
+        <text class="copies-text">{{book.availableCopies}} / {{book.totalCopies}} copies</text>
+      </view>
+    </view>
+
+    <!-- Description -->
+    <view class="description-section">
+      <text class="section-title">Description</text>
+      <text class="description-text">{{book.description}}</text>
+    </view>
+
+    <!-- Action Button -->
+    <view class="action-bar">
+      <button 
+        class="borrow-btn {{book.available ? '' : 'disabled'}}"
+        bindtap="onBorrowTap"
+        disabled="{{!book.available || isBorrowed}}"
+      >
+        {{isBorrowed ? 'Borrowed' : (book.available ? 'Borrow Now' : 'Unavailable')}}
+      </button>
+    </view>
+  </block>
+</view>

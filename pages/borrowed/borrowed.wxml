@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- Tabs -->
+  <view class="tabs">
+    <view 
+      class="tab {{activeTab === 'current' ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="current"
+    >
+      <text>Current</text>
+    </view>
+    <view 
+      class="tab {{activeTab === 'history' ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="history"
+    >
+      <text>History</text>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">Loading...</view>
+
+  <!-- Current Borrowings -->
+  <view wx:elif="{{activeTab === 'current'}}">
+    <view wx:if="{{borrowedBooks.length > 0}}" class="book-list">
+      <view 
+        wx:for="{{borrowedBooks}}"
+        wx:key="id"
+        class="book-card"
+      >
+        <view class="book-main" bindtap="onBookTap" data-book-id="{{item.bookId}}">
+          <image class="book-cover" src="{{item.cover}}" mode="aspectFill"/>
+          <view class="book-info">
+            <text class="book-title">{{item.title}}</text>
+            <text class="book-author">{{item.author}}</text>
+            <view class="book-dates">
+              <text class="date-label">Due: {{item.dueDate}}</text>
+              <text class="days-left {{item.daysLeft <= 3 ? 'urgent' : ''}}">
+                {{item.daysLeft}} days left
+              </text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="book-actions">
+          <button class="action-btn renew" bindtap="onRenewTap" data-id="{{item.id}}">
+            Renew
+          </button>
+          <button class="action-btn return" bindtap="onReturnTap" data-id="{{item.id}}">
+            Return
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <image class="empty-icon" src="/images/empty-books.png"/>
+      <text class="empty-title">No borrowed books</text>
+      <text class="empty-desc">Go to home and borrow some books</text>
+      <button class="browse-btn" bindtap="onBrowseTap">Browse Books</button>
+    </view>
+  </view>
+
+  <!-- History -->
+  <view wx:else class="history-section">
+    <view class="empty-state">
+      <image class="empty-icon" src="/images/history.png"/>
+      <text class="empty-title">No history yet</text>
+      <text class="empty-desc">Returned books will appear here</text>
+    </view>
+  </view>
+</view>

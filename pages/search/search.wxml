@@ -1,0 +1,75 @@
+<view class="container">
+  <!-- Search Input -->
+  <view class="search-box">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/images/search.png"/>
+      <input 
+        class="search-input" 
+        placeholder="Search books, authors..." 
+        value="{{query}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        focus
+      />
+      <view wx:if="{{query}}" class="clear-btn" bindtap="onClearTap"></text>
+    </view>
+    <view class="search-btn" bindtap="onSearchTap">Search</view>
+  </view>
+
+  <!-- Search History -->
+  <view wx:if="{{!hasSearched && history.length > 0}}" class="history-section">
+    <view class="history-header">
+      <text>Search History</text>
+      <text class="clear-link" bindtap="onClearHistory">Clear</text>
+    </view>
+    
+    <view class="history-list">
+      <view 
+        wx:for="{{history}}" 
+        wx:key="*this" 
+        class="history-item"
+        bindtap="onHistoryTap"
+        data-query="{{item}}"
+      >
+        <image class="history-icon" src="/images/history.png"/>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">Searching...</view>
+
+  <!-- Results -->
+  <view wx:elif="{{hasSearched}}">
+    <view wx:if="{{books.length > 0}}" class="results-section">
+      <text class="results-count">Found {{books.length}} book(s)</text>
+      
+      <view class="book-list">
+        <view 
+          wx:for="{{books}}" 
+          wx:key="id"
+          class="book-item"
+          bindtap="onBookTap"
+          data-id="{{item.id}}"
+        >
+          <image class="book-cover" src="{{item.cover}}" mode="aspectFill"/>
+          
+          <view class="book-info">
+            <text class="book-title">{{item.title}}</text>
+            <text class="book-author">{{item.author}}</text>
+            <text class="book-status {{item.available ? 'available' : 'borrowed'}}">
+              {{item.available ? 'Available' : 'Borrowed'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <image class="empty-icon" src="/images/search-empty.png"/>
+      <text class="empty-title">No results found</text>
+      <text class="empty-desc">Try different keywords</text>
+    </view>
+  </view>
+</view>
